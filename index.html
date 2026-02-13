@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Purti 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff4e8a, #ff1f6b, #ff758c, #ff7eb3);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.2);
+    width: 90%;
+    max-width: 400px;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    margin-top: 15px;
+    text-align: center;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    background: white;
+    color: #ff1f6b;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: black;
+    color: white;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity:0;}
+    50% {opacity:1;}
+    100% {transform: translateY(-110vh); opacity:0;}
+}
+
+.hint {
+    position: absolute;
+    bottom: 20px;
+    opacity: 0.2;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="passwordScreen">
+    <h2>Enter Password 💌</h2>
+    <input type="password" id="passwordInput" placeholder="Enter password">
+    <br>
+    <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div class="container" id="valentineScreen" style="display:none;">
+    <h2>Purti 💖</h2>
+    <h3>Will you be my Valentine?</h3>
+    <button onclick="sayYes()">Yes 💞</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<div class="container" id="whyScreen" style="display:none;">
+    <h3>Why are you saying yes? 😌</h3>
+    <input type="text" id="reasonInput" placeholder="Type your reason">
+    <br>
+    <button onclick="submitReason()">Submit 💌</button>
+</div>
+
+<div class="container" id="sendScreen" style="display:none;">
+    <h3>Send this to Arin 💖</h3>
+    <button onclick="sendToWhatsApp()">Send on WhatsApp 💌</button>
+</div>
+
+<div class="hint">something that arin is</div>
+
+<script>
+let herAnswer = "";
+
+function checkPassword() {
+    const password = document.getElementById("passwordInput").value;
+    if (password === "nonchalant") {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("valentineScreen").style.display = "block";
+
+        setTimeout(() => {
+            document.getElementById("noBtn").style.display = "none";
+        }, 2000);
+    } else {
+        alert("Wrong password 😏");
+    }
+}
+
+function sayYes() {
+    document.getElementById("valentineScreen").style.display = "none";
+    document.getElementById("whyScreen").style.display = "block";
+}
+
+function submitReason() {
+    herAnswer = document.getElementById("reasonInput").value;
+    if (herAnswer.trim() === "") {
+        alert("You have to tell Arin why 😌");
+        return;
+    }
+    document.getElementById("whyScreen").style.display = "none";
+    document.getElementById("sendScreen").style.display = "block";
+}
+
+function sendToWhatsApp() {
+    const phoneNumber = "917007706971"; // ← PUT YOUR NUMBER HERE
+    const message = `Hey Arin 💖\n\nI said YES because:\n${herAnswer}\n\nForever yours 💞`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+}
+
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHearts, 500);
+</script>
+
+</body>
+</html>
